@@ -1,13 +1,12 @@
 import pyautogui
 from pynput import keyboard
 import time
-import threading
 import random
 import requests
 import subprocess
 
 # constants
-BROWSER = "Safari"
+BROWSER = "Google Chrome"
 TYPE_DELAY = 5
 CLOSE_HOTKEY = keyboard.Key.f8
 
@@ -36,6 +35,8 @@ subprocess.Popen(["open", "-a", BROWSER])
 
 time.sleep(3)
 
+pyautogui.hotkey("command", "t")
+
 while running:
     subprocess.run([
         "osascript",
@@ -43,7 +44,7 @@ while running:
         f'tell application "{BROWSER}" to activate'
     ])
 
-    time.sleep(0.5)
+    time.sleep(1)
 
     # select and clear search bar
     pyautogui.hotkey("command", "l")
